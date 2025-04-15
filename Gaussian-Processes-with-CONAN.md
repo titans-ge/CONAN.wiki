@@ -6,13 +6,9 @@ Gaussian Processes (GP) are a powerful tool for modeling correlated noise or qua
 Overview
 --------
 CONAN supports GP modeling using three main libraries:
-
 - **George**: A lightweight GP library for stationary and non-stationary kernels.
-
 - **Celerite**: Optimized for scalable GP modeling, particularly for large datasets.
-
 - **Spleaf**: A library for advanced GP kernels, including quasi-periodic and harmonic oscillators.
-
 
 GPs in CONAN can be used to:
 - Model correlated noise in light curves or RV data.
@@ -21,39 +17,28 @@ GPs in CONAN can be used to:
 
 Supported Kernels
 -----------------
-CONAN supports a variety of kernels for each GP library. The kernels are categorized as follows:
 
-1. **George Kernels**:
+CONAN supports a variety of kernels from different GP libraries: `ge` for [George](https://george.readthedocs.io/en/latest/user/kernels/), `ce` for [Celerite](https://celerite.readthedocs.io/en/stable/python/kernel/), and `sp` for [Spleaf](https://www.astro.unige.ch/~delisle/spleaf/doc/_autosummary/spleaf.term.html) . 
+Each kernel has specific hyperparameters ($h_1$ to $h_4$), representing the GP amplitude, length scale, and additional parameters like quality factor (`Q`) or periodicity (`P`).
 
-   - `mat32`: Matern 3/2 kernel.
-   - `mat52`: Matern 5/2 kernel.
-   - `exp`: Exponential kernel.
-   - `cos`: Cosine kernel.
-   - `expsq`: Exponential squared kernel.
-   - `qp`: Quasi-periodic kernel (combines `expsq` and `exps2`).
+### Kernel Functional Forms and Hyperparameters
+For a gp acting on the independent variable `x`, where τ = |x - x'| is the difference between two points.
 
-2. **Celerite Kernels**:
+| Kernel & Description | Functional Form | Hyperparameters ($h_{1-4}$) | Available in |
+|---------------------|-----------------|-----------------|--------------|
+| `mat32`<br>Matern 3/2 kernel for moderately smooth processes | $k(\tau) = \sigma^2(1 + \sqrt{3}\tau/\ell)e^{-\sqrt{3}\tau/\ell}$ | $h_1$ = $\sigma$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale (`x` unit)| George, Celerite, Spleaf |
+| `mat52`<br>Matern 5/2 kernel for smoother processes | $k(\tau) = \sigma^2(1 + \sqrt{5}\tau/\ell + \frac{5\tau^2}{3\ell^2})e^{-\sqrt{5}\tau/\ell}$ | $h_1$ = $\sigma$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale (`x` unit)| George, Spleaf |
+| `exp`<br>Exponential kernel for rough processes | $k(\tau) = \sigma^2e^{-\tau/\ell}$ | $h_1$ = $\sigma$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale (`x` unit)| George, Celerite, Spleaf |
+| `cos`<br>Cosine kernel for strictly periodic signals | $k(\tau) = \sigma^2\cos(2\pi\tau/P)$ | $h_1$ = $\sigma$: amplitude (ppm, rv unit), $h_2$ = $P$: period (`x` unit) | George, Celerite, Spleaf |
+| `expsq`<br>Squared exponential for very smooth processes | $k(\tau) = \sigma^2e^{-\frac{\tau^2}{2\ell^2}}$ | $h_1$ = $\sigma$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale (`x` unit)| George, Spleaf |
+| `exps2`<br>Exponential sine squared for periodic variations | $k(\tau) = \sigma^2e^{-\sin^2(\pi\tau/P)/2\eta^2}$ |  $h_1$ = $\sigma$: amplitude (ppm, rv unit), $h_2$ = $P$: period (`x` unit), $h_3$ = $\eta$: scale| George, Spleaf |
+| `rquad`<br>Rational quadratic for multiple length scales from a $\Gamma$ distribution | $k(\tau) = \sigma^2(1 - \frac{\tau^2}{2\alpha\ell^2})^{\alpha}$ | $h_1$ = $\sigma^2$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale  (`x` unit), $h_3$ = $\alpha$: scale mixture | George |
+| `sho`<br>Simple harmonic oscillator for quasi-periodic signals | -- | $h_1$ = $\sigma^2$: amplitude (ppm, rv unit), $h_2$ = $P_0$: undamped period (`x` unit), $Q$: quality factor | Celerite, Spleaf |
+| `qp`<br>Quasi-periodic kernel combining squared exponential with periodic term | $k(\tau) = \sigma^2\exp(-\frac{\tau^2}{2\ell^2} - \frac{\sin^2(\pi\tau/P)}{2\eta^2})$ | $h_1$ = $\sigma^2$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale (`x` unit), $h_3$ = $P$: period (`x` unit), $h_4$ = $\eta$: scale | George, Spleaf |
+| `qp_sc`<br>Quasi-periodic kernel with sine and cosine components | $k(\tau) = e^{-\tau/\ell}[a\cos(2\pi\tau/P) + b\sin(2\pi\tau/P)]$ | $h_1$ = $\sqrt{a}$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale (`x` unit), $h_3$ = $\sqrt{b}$: amplitude (ppm, rv unit),  $h_4$ = $P$: period (`x` unit) | Spleaf |
+| `qp_ce`<br>Quasi-periodic kernel approximation in Celerite | $k(\tau) = \frac{B}{2+C}e^{-\tau/\ell}[\cos(2\pi\tau/P) + (1+C)]$ | $h_1$ = $\sqrt{B}$: amplitude (ppm, rv unit), $h_2$ = $\ell$: lengthscale (`x` unit), $h_3$ = $C$: scale factor, $h_4$ = $P$: period (`x` unit)| Celerite |
 
-   - `mat32`: Matern 3/2 kernel.
-   - `exp`: Exponential kernel.
-   - `cos`: Cosine kernel.
-   - `sho`: Simple harmonic oscillator kernel.
-   - `qp_ce`: Quasi-periodic kernel approximation.
 
-3. **Spleaf Kernels**:
-
-   - `mat32`: Matern 3/2 kernel.
-   - `mat52`: Matern 5/2 kernel.
-   - `exp`: Exponential kernel.
-   - `cos`: Cosine kernel.
-   - `sho`: Simple harmonic oscillator kernel.
-   - `expsq`: Exponential sine kernel.
-   - `exps2`: Exponential sine squared kernel.
-   - `qp`: Quasi-periodic kernel.
-   - `qp_sc`: Quasi-periodic kernel with sine and cosine components.
-   - `qp_mp`: Multi-periodic kernel.
-
-Each kernel has specific hyperparameters, such as amplitude, length scale, and additional parameters like quality factor (`Q`) or periodicity (`P`).
 
 Configuring GP in CONAN
 -----------------------
