@@ -1,6 +1,3 @@
-Gaussian Processes (GP) in CONAN
-================================
-
 Gaussian Processes (GP) are a powerful tool for modeling correlated noise or quasi-periodic signals in time-series data. In CONAN, GP functionality is integrated to handle both photometric light curves (LCs) and radial velocity (RV) datasets. This document provides an overview of how GP works in CONAN, the supported kernels, and how to configure GP for your data.
 
 Overview
