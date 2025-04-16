@@ -1,0 +1,1 @@
+Priors on the parameters can be defined in the following ways:
