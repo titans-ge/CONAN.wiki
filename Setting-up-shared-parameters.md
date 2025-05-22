@@ -16,7 +16,7 @@ result = CONAN.run_fit(lc_obj        = lc_obj,
 ```
 
 
-Note that the varying or all parameter names can be gotten by running 
+Note that the names of the varying or all parameters can be obtained by running 
 
 ```python
 varying_pars = CONAN.get_parameter_names(lc_obj, rv_obj, fit_obj, varying=True)
