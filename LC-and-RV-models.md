@@ -12,4 +12,4 @@ $M_{LC} = F_{tra}(1+F_{EV}+F_{DB}) +F_{occ}F_p~$; where
 * $F_{EV} = −A_{EV} [\cos(2\phi)+ f_1 \cos(\phi) + f_2 \cos(3\phi) + f_0]$ is the stellar ellipsoidal variation signal due to tidal interaction with the planet. The constant $f_0 = 1-f_1-f_2$, so that the stellar flux signal is 0 at mid-occultation
 * $F_{DB} = A_{DB} \sin(\phi)$ is the Doppler boosting signal due to the stellar velocity induced by the planet.
 
-The light curve model $M_{LC}$ can account for contamination in the aperture by including a contamination factor, $c = f_c/f_t$ so that: $M_{LC} = \frac{c+M_{LC}}{1+c}$ 
+The light curve model $M_{LC}$ can account for contamination in the aperture by including a contamination factor, $c = f_c/f_t$ which is the fraction of contaminating flux to total flux in aperture. We then have that: $M_{LC} = \frac{c+M_{LC}}{1+c}$ 
