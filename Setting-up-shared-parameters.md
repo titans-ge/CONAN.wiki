@@ -14,3 +14,11 @@ result = CONAN.run_fit(lc_obj        = lc_obj,
                        shared_params = shared_params
                   )
 ```
+
+
+Note that the varying or all parameter names can be gotten by running 
+
+```python
+varying_pars = CONAN.get_parameter_names(lc_obj, rv_obj, fit_obj, varying=True)
+all_pars = CONAN.get_parameter_names(lc_obj, rv_obj, fit_obj, varying=False)
+```
