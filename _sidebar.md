@@ -4,4 +4,4 @@
 3. [GPs with CONAN](https://github.com/titans-ge/CONAN/wiki/Gaussian-Processes-with-CONAN)
 4. [Defining prior distributions](https://github.com/titans-ge/CONAN/wiki/Defining-priors-distributions)
 5. [Using custom functions](https://github.com/titans-ge/CONAN/wiki/Using-custom-functions)
-6. [setting up shared parameters](https://github.com/titans-ge/CONAN/wiki/Setting-up-shared-parameters)
+6. [Setting up shared parameters](https://github.com/titans-ge/CONAN/wiki/Setting-up-shared-parameters)
