@@ -2,7 +2,7 @@ Custom functions allow the user to modify the model used in CONAN to fit lightcu
 
 There are two types of custom functions that can be implemented in CONAN:
 ### Model-modifying function: 
-Here the custom function is designed to modify CONAN's built-in LC or RV model. e.g., including a Rossiter-McLaughlin (RM) anomaly signal to the RV model requires the user to define the `custom_RM_model()` and an operator function `op_func()` that defines how to combine the output of the RM model with the inbuilt RV model. An example of 
+Here the custom function is designed to modify CONAN's built-in LC or RV model (see [here](https://github.com/titans-ge/CONAN/wiki/LC-and-RV-models)). For example, including a Rossiter-McLaughlin (RM) anomaly signal to the RV model requires the user to define the `custom_RM_model()` and an operator function `op_func()` that defines how to combine the output of the RM model with the inbuilt RV model. An example is given below: 
 
 ```python
 def custom_func(phase_angle, A, B, C,extra_args={}):     # A,B,C are the custom parameters and no extra arguments
@@ -22,7 +22,7 @@ custom_lcfunc = lc_obj.add_custom_LC_function(func      = custom_func,
 
 
 ### Model-replacing function:
-Here the custom function completely replaces CONAN's built-in LC or RV model. e.g., to model transits of non-spherical planets, the user will define the model and specify to `replace_model`. This functionality is useful as it allows the user to fit any type of dataset with their own model. An example of using `catwoman` to fit non-spherical planet shape due to limb asymmetry is shown below:
+Here the custom function completely replaces CONAN's built-in LC or RV model. For example, to model transits of non-spherical planets, the user will define the model and specify to `replace_model`. This functionality is useful as it allows the user to fit any type of dataset with their own model. An example of using `catwoman` to fit non-spherical planet shape due to limb asymmetry is shown below:
 
 ```python
 def catwoman_func(t, rp2, phi, extra_args=dict(ld_law="quadratic"), 
