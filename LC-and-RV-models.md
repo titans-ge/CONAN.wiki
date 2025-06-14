@@ -60,6 +60,9 @@ plt.legend()
 ![image](https://github.com/user-attachments/assets/59cd18ab-1595-4fdf-8e74-fbce3bf92617)
 
 
+Note that `CONAN` allows the user to define a custom function to modify or replace $P_{LC}$ if desired [see here](https://github.com/titans-ge/CONAN/wiki/Using-custom-functions)
+
+
 The lightcurve model $P_{LC}$ can account for light contamination in the aperture by including a contamination factor, $c = f_c/f_t$, which is the ratio of the total contaminating flux to the target flux in the aperture. We then have that $P_{LC} = \frac{c+P_{LC}}{1+c}$ 
 
 **The baseline model** for each lightcurve is constructed from functions acting on $X_i$: the decorrelating vector in column $i$ of the input lightcurve. $i=0$ is the time array, $i=[1,2]$ are the flux and flux_err and cannot be used in the baseline model, while $i=[3:8]$ can contain any array of interest for use in decorrelation, such as `airmass`, `x-shift`, `y-shift`, etc. The baseline model is a combination of:
