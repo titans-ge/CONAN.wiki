@@ -19,6 +19,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 rho_star = 1.5    #g/cm^3
+Duration = None   # the transit duration (in days) can be specified instead of rho_star
 T0       = 1880   #days
 RpRs     = 0.05   #planet radius in units of stellar radius
 b        = 0.5    #impact parameter
@@ -37,7 +38,7 @@ time     = np.linspace(T0-0.75*per, T0+0.75*per, int(3.5*per*24*60/2)) #2min cad
 ```
 ```python
 #transit and occ without phase variations
-P_lc1 = Planet_LC_Model(rho_star=rho_star, dur=None, T0=T0, RpRs=RpRs, b=b, per=per,
+P_lc1 = Planet_LC_Model(rho_star=rho_star, dur=Duration, T0=T0, RpRs=RpRs, b=b, per=per,
                             sesinw=sesinw, secosw=secosw, q1=q1, q2=q2, occ=occ, Fn=Fn, 
                             delta=delta, A_ev=A_ev, A_db=A_db,npl=npl)
 flux1,_ = P_lc1.get_value(time)
